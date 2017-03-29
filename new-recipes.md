@@ -14,11 +14,10 @@
 
 # New package
 
-This page however also discuss how to create new packages for inclusion on [static-get](https://github.com/minos-org/minos-static/) as fast as possible.
+Even, when [static-get](https://github.com/minos-org/minos-static/) uses several upstreams, most of its packages come from [bifrost](https://github.com/jelaas/bifrost-build), therefore it's the preferred platform for new recipes, this
+ section gives clues about how to get new packages into [static-get](https://github.com/minos-org/minos-static/) as fast as possible.
 
-Even, when [static-get](https://github.com/minos-org/minos-static/) uses several upstreams, most of its packages come from [bifrost](https://github.com/jelaas/bifrost-build) and therefore it's the preferred platform for new recipes.
-
-On this example, we'll package [fdupes](https://github.com/adrianlopezroche/fdupes), a deduplication program, from scratch. This process involves:
+On this example, we'll package from scratch [fdupes](https://github.com/adrianlopezroche/fdupes), a deduplication program. The process involves:
 
 1. Environment initialization
 2. Recipe creation
@@ -173,7 +172,7 @@ It's mandatory to enable execution permissions on the build scripts.
   $ sudo chmod +x  mini-native-i586/var/lib/build/all/fdupes-1.51-1/*.sh
 ```
 
-At this point, the build can be tested, the `chroot-i586-build.sh` script will retrieve and build any defined dependency so it could take a while the first time, later invocations will be faster since the system will cache and reuse components.
+At this point, the build can be tested, the `chroot-i586-build.sh` script will retrieve and build any dependency recursively so it could take a while the first time, later invocations will be faster since the system cache and reuse components.
 
 ```sh
   $ sudo ./chroot-i586-build.sh fdupes-1.51-1
@@ -181,7 +180,7 @@ At this point, the build can be tested, the `chroot-i586-build.sh` script will r
 
 ## Package testing
 
-Once the package builds correctly, it's a good idea to decompress and test it to ensure it works as expected.
+With the package built, it's a good idea to decompress and test it to ensure it works as expected.
 
 ```sh
   $ cp mini-native-i586/var/spool/pkg/fdupes-1.51-1.tar.gz /tmp
